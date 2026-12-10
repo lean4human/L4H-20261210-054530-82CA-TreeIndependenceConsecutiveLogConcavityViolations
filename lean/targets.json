@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054530-82CA-TreeIndependenceConsecutiveLogConcavityViolations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $K$, does there exist a finite simple tree $G$ whose independence polynomial fails log-concavity at $K$ consecutive interior indices? Let $a_i$ count the independent vertex sets of $G$ of size $i$, so that $I(G;x)=\\sum_{i=0}^{\\alpha(G)}a_i x^i$. The assertion is that such a $G$ admits an integer $b$ with $1\\le b$ and $b+K-1<\\alpha(G)$ such that\n$$\na_i^2<a_{i-1}a_{i+1}\\qquad\\text{for every }i=b,b+1,\\ldots,b+K-1.\n$$",
+          "title": "Arbitrarily long runs of log-concavity violations in tree independence polynomials",
+          "value": "The question asks whether the length of a run of adjacent failures of log-concavity is unbounded across trees. Section 4.4 of the preprint exhibits a run of five."
+        },
+        "zh": {
+          "statement": "对每个正整数 $K$，是否存在一棵有限简单树 $G$，使其独立多项式在连续 $K$ 个内部下标处都违反对数凹性？记 $a_i$ 为 $G$ 中大小为 $i$ 的独立顶点集的数目，则 $I(G;x)=\\sum_{i=0}^{\\alpha(G)}a_i x^i$。所求命题是存在这样的 $G$ 和整数 $b$，满足 $1\\le b$、$b+K-1<\\alpha(G)$，且\n$$\na_i^2<a_{i-1}a_{i+1}\\qquad\\text{对每个 }i=b,b+1,\\ldots,b+K-1\\text{ 都成立。}\n$$",
+          "title": "树的独立多项式能否出现任意长的连续对数凹性违例",
+          "value": "本题问的是，在所有树的独立多项式中，连续违反对数凹性的长度是否无上界。预印本第 4.4 节给出了连续五处违例的实例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "César Bautista-Ramos",
+          "Carlos Guillén-Galván",
+          "Paulino Gómez-Salgado"
+        ],
+        "locator": "§1, Introduction, first paragraph, printed and PDF p. 1. “Our methods suggest that arbitrarily many consecutive violations are possible.”",
+        "path": "README.md",
+        "prior_credit": "Bautista-Ramos, Guillén-Galván and Gómez-Salgado suggest the arbitrary-length assertion in the introduction and exhibit runs of up to five consecutive violations in §4.4. The cited TrureTuring declaration proves the arbitrary-length assertion for finite simple trees.",
+        "revision": "60e727e7ed0f1db1018af8b64cf2d2cf62acaad4",
+        "sha256": "72d2eb5bbeb09a4782c6e89100687e54ba71954ebebf6933b640cf7075da5ab1"
+      },
+      "state": "preparing",
+      "target_digest": "213a242989ebe6866b9de163c0e3911ee854c1ce1f5a155f80a0d2a18ffb43db"
+    }
+  }
 }
