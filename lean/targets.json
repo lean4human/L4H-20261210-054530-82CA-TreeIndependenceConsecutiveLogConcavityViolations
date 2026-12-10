@@ -24,6 +24,30 @@
           "value": "本题问的是，在所有树的独立多项式中，连续违反对数凹性的长度是否无上界。预印本第 4.4 节给出了连续五处违例的实例。"
         }
       },
+      "review": {
+        "boundary_cases": "K = 1 yields one interior test, b = 1 permits the lower neighbor zero, and a final index of indepNum - 1 permits the upper neighbor at the degree. At every center, subtracting one from the natural index gives the intended predecessor.",
+        "correspondence": {
+          "conclusion": "At each index from b to b + K - 1 inclusive, the squared coefficient is strictly smaller than the product of the coefficients at the immediately preceding and following indices.",
+          "correspondence": "Fintype and SimpleGraph.IsTree supply the finite tree, and indepNum and indepSetFinset.card express the degree and coefficient counts. Fin K indexes the offsets from zero to K - 1, and the two factors use neighboring indices.",
+          "definitions": "Section 2 adopts independent sets of simple graphs and standard sequence log-concavity. It identifies the degree of I(G;x) with the independence number. Each coefficient is the count of independent vertex sets of its size.",
+          "hypotheses": "A positive integer K is prescribed first. The witness is a finite simple tree, and its starting index b is positive with b + K - 1 below the independence number.",
+          "reviewer": "site-review-Fm2oHrMEWGoqzkv-eGvCT9d1fGQXvPxZodjzw-DiiBQ",
+          "scope": "The target covers existence of a run of any prescribed positive length, including a block taken from a longer run. Section 4.4 of the source gives four- and five-index blocks in finite parameter ranges, and the fixed TrureTuring theorem covers every positive length.",
+          "source_statement": "The abstract and the last sentence of the first paragraph of §1 on page 1 of arXiv:2603.14204v1 suggest that arbitrarily many consecutive violations are possible in independence polynomials of trees."
+        },
+        "dependencies": "The target imports Mathlib SimpleGraph.Acyclic and SimpleGraph.Clique. The source definitions determine the independent-set coefficients and interior indices, and the proof candidate separately imports the pinned TrureTuring module.",
+        "domains": "The length and start are natural numbers, with 0 < K and 0 < b converting the manuscript’s positive integer data to naturals. Finite vertex and adjacency instances support the finite independent-set count on a simple graph.",
+        "evidence": {
+          "audit_sha256": "d26a02bc12ed4286d5fdd27fda2c884a7ec0b44496f24e033d8c40b24a7809a8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "986cd95fed9d961cf132e05b68d462cc82b2748e4d19c2552c54768e27da5654"
+        },
+        "nonvacuity": "For positive K the offset set Fin K has K entries and the existential binds one graph and one starting index before those entries are tested. K = 0 lies outside the source assertion.",
+        "preparer": "site-publication-60e727e7ed0f1db1018af8b64cf2d2cf62acaad4",
+        "reviewer": "site-review-Fm2oHrMEWGoqzkv-eGvCT9d1fGQXvPxZodjzw-DiiBQ",
+        "source_sha256": "72d2eb5bbeb09a4782c6e89100687e54ba71954ebebf6933b640cf7075da5ab1",
+        "target_digest": "213a242989ebe6866b9de163c0e3911ee854c1ce1f5a155f80a0d2a18ffb43db"
+      },
       "source": {
         "authors": [
           "César Bautista-Ramos",
@@ -36,7 +60,7 @@
         "revision": "60e727e7ed0f1db1018af8b64cf2d2cf62acaad4",
         "sha256": "72d2eb5bbeb09a4782c6e89100687e54ba71954ebebf6933b640cf7075da5ab1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "213a242989ebe6866b9de163c0e3911ee854c1ce1f5a155f80a0d2a18ffb43db"
     }
   }

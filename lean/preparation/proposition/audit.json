@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K = 1 still requires a tree and one tested interior index. The antecedent limits the assertion to positive lengths.",
+      "clause": "positive-length-and-tree",
+      "conclusion": "For each such K there must be a finite simple tree in which the bounds and the K strict coefficient inequalities hold for one block.",
+      "definitions": "SimpleGraph supplies an undirected loopless graph. Fintype supplies finiteness, and IsTree supplies connectedness and acyclicity.",
+      "dependencies": "The graph type and tree predicate come from Mathlib, with finite and decidable data used to count independent sets.",
+      "hypotheses": "The input condition is 0 < K. DecidableEq and DecidableRel allow finite enumeration and can be supplied for any finite simple graph.",
+      "nonvacuity": "A positive K gives at least one offset. The existential graph and start must be supplied before the coefficient tests.",
+      "quantifiers": "The universal length K and its positivity precede the existential graph and block start, allowing the witness to depend on the length.",
+      "scope_and_credit": "The page 1 suggestion is attributable to the three preprint authors. Its arbitrary length is formalized over every positive K.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero the empty set is unique. At size indepNum the cardinality counts maximum independent sets.",
+      "clause": "independent-set-coefficients",
+      "conclusion": "Replacing each coefficient with its defining cardinality gives the same strict log-concavity test on the same tree.",
+      "definitions": "The finite set indepSetFinset at size i consists of independent vertex sets of that size. Its cardinality is a_i in the manuscript sum.",
+      "dependencies": "Mathlib SimpleGraph.Clique supplies indepSetFinset and indepNum. The polynomial sum supplies the coefficient interpretation.",
+      "hypotheses": "The graph has finite vertices and decidable equality and adjacency, which support enumerating independent sets at each queried size.",
+      "nonvacuity": "The index determines which independent sets are counted. The interior bounds keep every queried size within the coefficient sequence.",
+      "quantifiers": "The coefficient identity describes each size i of the same G. The target evaluates it at each center and its neighboring sizes.",
+      "scope_and_credit": "Section 2 on page 1 gives the simple-graph convention and identifies the polynomial degree with the independence number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When K = 1 the last center is b. The extreme admissible centers may use neighbors at zero and at the degree.",
+      "clause": "interior-bounds",
+      "conclusion": "The first center is at least one and the last center is at most the independence number minus one, so every center is interior.",
+      "definitions": "The manuscript inequality 1 ≤ b and the Lean comparison 0 < b describe the same starting indices, all of which are natural numbers.",
+      "dependencies": "The upper endpoint uses Mathlib indepNum, the manuscript’s alpha(G). Natural arithmetic on positive indices implements both bounds.",
+      "hypotheses": "The positive K gives a last center b + K - 1. The target requires a positive first center and a strict upper bound on the last center.",
+      "nonvacuity": "Fin K contains zero for positive K. The strict upper bound on the last center forces the full nonempty block to fit in the interior.",
+      "quantifiers": "One b is chosen after G and before the universal offset h, so all tests are on one consecutive block in that tree.",
+      "scope_and_credit": "The manuscript expands the adjacent-break wording of §1 into interior bounds that implement the standard coefficient test in §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K = 1 yields precisely one strict inequality. Equality of the square and product satisfies weak log-concavity.",
+      "clause": "strict-consecutive-violations",
+      "conclusion": "Lean requires the coefficient square to be strictly smaller than the product, which is failure of the weak log-concavity inequality.",
+      "definitions": "The left side squares the count at size i. The two factors count independent vertex sets of sizes i - 1 and i + 1.",
+      "dependencies": "Natural cardinalities from Mathlib are used with their ordinary order and multiplication, as in the coefficient test in §4.",
+      "hypotheses": "The bounds imply 1 ≤ i < indepNum for each offset. Both neighbors therefore lie within the full coefficient sequence.",
+      "nonvacuity": "There are K distinct offsets for positive K. One tree and one start must satisfy all these comparisons simultaneously.",
+      "quantifiers": "For each h in Fin K, the index is b + h.val for the same G and b. The offsets enumerate the K indicated adjacent indices.",
+      "scope_and_credit": "Section 4.4 supplies five consecutive breaks in a finite family. The arbitrary-length claim in §1 is proved by the fixed upstream theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For b = 1 and h.val = 0, the first lower neighbor is zero. For a last center of indepNum - 1 the last upper neighbor is indepNum.",
+      "clause": "degree-and-neighbor-indices",
+      "conclusion": "The preceding index is at least zero and the following index is at most the degree. Lean uses these endpoints when reached.",
+      "definitions": "G.indepNum is the maximum cardinality of an independent vertex set. At size zero indepSetFinset counts the unique empty set and gives a_0 = 1.",
+      "dependencies": "The range statement follows from the target bounds, while a_0 = 1 follows from the independent-set definition.",
+      "hypotheses": "The bounds on b and the last center, together with h.val < K, give 1 ≤ b + h.val < G.indepNum for each comparison.",
+      "nonvacuity": "Comparisons take place within the coefficient sequence. If the lower neighbor is zero, its coefficient has the actual count of one.",
+      "quantifiers": "The independence number is defined on the chosen graph. The neighbor-range consequence holds for every offset of the block.",
+      "scope_and_credit": "These remarks explain the independence number in §2 and the interior coefficient comparisons applied in §4.4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "986cd95fed9d961cf132e05b68d462cc82b2748e4d19c2552c54768e27da5654",
+  "repository": "lean4human/L4H-20261210-054530-82CA-TreeIndependenceConsecutiveLogConcavityViolations",
+  "reviewer_operation": "site-review-Fm2oHrMEWGoqzkv-eGvCT9d1fGQXvPxZodjzw-DiiBQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract and the opening paragraph of §1 identify the complete arbitrary-length assertion. Section 2 gives the graph and degree conventions, and §4.4 illustrates the strict coefficient test on consecutive indices. The frozen manuscript specifies the quantified length, finite simple tree, coefficient counts, shared start, internal index range and strict comparisons. Its degree and endpoint explanations follow from those definitions and bounds. The examples illustrate the assertion, and tree unimodality concerns a separate proposition.",
+  "source_digest": "72d2eb5bbeb09a4782c6e89100687e54ba71954ebebf6933b640cf7075da5ab1",
+  "target_id": "proposition"
+}
