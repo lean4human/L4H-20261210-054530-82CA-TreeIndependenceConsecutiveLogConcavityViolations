@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $K$, does there exist a finite simple tree $G$ whose independence polynomial fails log-concavity at $K$ consecutive interior indices?",
+      "id": "positive-length-and-tree",
+      "lean_fragment": "  ∀ K : ℕ, 0 < K →\n    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),\n      G.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_i$ count the independent vertex sets of $G$ of size $i$, so that $I(G;x)=\\sum_{i=0}^{\\alpha(G)}a_i x^i$.",
+      "id": "independent-set-coefficients",
+      "lean_fragment": "(G.indepSetFinset (b + h.val)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The assertion is that such a $G$ admits an integer $b$ with $1\\le b$ and $b+K-1<\\alpha(G)$ such that",
+      "id": "interior-bounds",
+      "lean_fragment": "∃ b : ℕ, 0 < b ∧ b + K - 1 < G.indepNum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_i^2<a_{i-1}a_{i+1}\\qquad\\text{for every }i=b,b+1,\\ldots,b+K-1.\n$$",
+      "id": "strict-consecutive-violations",
+      "lean_fragment": "        ∀ h : Fin K,\n          ((G.indepSetFinset (b + h.val)).card)^2 <\n            (G.indepSetFinset (b + h.val - 1)).card * (G.indepSetFinset (b + h.val + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\alpha(G)$ is the maximum size of an independent vertex set in $G$. In particular, $a_0=1$. Both neighboring indices of every tested coefficient lie in $0,\\ldots,\\alpha(G)$.",
+      "id": "degree-and-neighbor-indices",
+      "lean_fragment": "      G.IsTree ∧ ∃ b : ℕ, 0 < b ∧ b + K - 1 < G.indepNum ∧\n        ∀ h : Fin K,\n          ((G.indepSetFinset (b + h.val)).card)^2 <\n            (G.indepSetFinset (b + h.val - 1)).card * (G.indepSetFinset (b + h.val + 1)).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-60e727e7ed0f1db1018af8b64cf2d2cf62acaad4",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the assertion as a finite simple tree and one interior block of any prescribed positive length. It states the strict inequality directly using independent-set counts at each index and its immediate neighbors.",
+      "credit": "César Bautista-Ramos, Carlos Guillén-Galván and Paulino Gómez-Salgado suggested the assertion in the introduction to arXiv:2603.14204v1 and supplied the examples in §4.4. TrureTuring supplies the subsequent formal proof at commit 60e05b8f00446405fcf3d4251896a4c004852ef7, ConsecutiveViolationTree.lean lines 725–730.",
+      "motivation": "The authors exhibit consecutive failures of log-concavity in tree independence polynomials. Section 4.4 gives five adjacent failures in one family, and the introduction asks whether the length of such a block can be arbitrarily large.",
+      "statement": "For every positive integer $K$, does there exist a finite simple tree $G$ whose independence polynomial fails log-concavity at $K$ consecutive interior indices? Let $a_i$ count the independent vertex sets of $G$ of size $i$, so that $I(G;x)=\\sum_{i=0}^{\\alpha(G)}a_i x^i$. The assertion is that such a $G$ admits an integer $b$ with $1\\le b$ and $b+K-1<\\alpha(G)$ such that\n$$\na_i^2<a_{i-1}a_{i+1}\\qquad\\text{for every }i=b,b+1,\\ldots,b+K-1.\n$$",
+      "title": "Arbitrarily long runs of log-concavity violations in tree independence polynomials"
+    },
+    "zh": {
+      "contribution": "形式化目标对每个给定的正整数段长要求一棵有限简单树及一个内部下标段。段内每处都直接用其独立集计数与两侧相邻计数写出严格不等式。",
+      "credit": "César Bautista-Ramos、Carlos Guillén-Galván 和 Paulino Gómez-Salgado 在 arXiv:2603.14204v1 的引言提出该断言，并在第 4.4 节给出实例。TrureTuring 的提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中，ConsecutiveViolationTree.lean 第 725–730 行给出完整形式证明的声明。",
+      "motivation": "论文构造了独立多项式连续违反对数凹性的树。第 4.4 节给出连续五处违例的一族实例，引言提出这一连续段的长度可能任意大。",
+      "statement": "对每个正整数 $K$，是否存在一棵有限简单树 $G$，使其独立多项式在连续 $K$ 个内部下标处都违反对数凹性？记 $a_i$ 为 $G$ 中大小为 $i$ 的独立顶点集的数目，则 $I(G;x)=\\sum_{i=0}^{\\alpha(G)}a_i x^i$。所求命题是存在这样的 $G$ 和整数 $b$，满足 $1\\le b$、$b+K-1<\\alpha(G)$，且\n$$\na_i^2<a_{i-1}a_{i+1}\\qquad\\text{对每个 }i=b,b+1,\\ldots,b+K-1\\text{ 都成立。}\n$$",
+      "title": "树的独立多项式能否出现任意长的连续对数凹性违例"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054530-82CA-TreeIndependenceConsecutiveLogConcavityViolations",
+  "review_scope": {
+    "boundary_cases": "K = 1 yields one interior test, b = 1 permits the lower neighbor zero, and a final index of indepNum - 1 permits the upper neighbor at the degree. At every center, subtracting one from the natural index gives the intended predecessor.",
+    "correspondence": {
+      "conclusion": "At each index from b to b + K - 1 inclusive, the squared coefficient is strictly smaller than the product of the coefficients at the immediately preceding and following indices.",
+      "correspondence": "Fintype and SimpleGraph.IsTree supply the finite tree, and indepNum and indepSetFinset.card express the degree and coefficient counts. Fin K indexes the offsets from zero to K - 1, and the two factors use neighboring indices.",
+      "definitions": "Section 2 adopts independent sets of simple graphs and standard sequence log-concavity. It identifies the degree of I(G;x) with the independence number. Each coefficient is the count of independent vertex sets of its size.",
+      "hypotheses": "A positive integer K is prescribed first. The witness is a finite simple tree, and its starting index b is positive with b + K - 1 below the independence number.",
+      "reviewer": "site-review-Fm2oHrMEWGoqzkv-eGvCT9d1fGQXvPxZodjzw-DiiBQ",
+      "scope": "The target covers existence of a run of any prescribed positive length, including a block taken from a longer run. Section 4.4 of the source gives four- and five-index blocks in finite parameter ranges, and the fixed TrureTuring theorem covers every positive length.",
+      "source_statement": "The abstract and the last sentence of the first paragraph of §1 on page 1 of arXiv:2603.14204v1 suggest that arbitrarily many consecutive violations are possible in independence polynomials of trees."
+    },
+    "dependencies": "The target imports Mathlib SimpleGraph.Acyclic and SimpleGraph.Clique. The source definitions determine the independent-set coefficients and interior indices, and the proof candidate separately imports the pinned TrureTuring module.",
+    "domains": "The length and start are natural numbers, with 0 < K and 0 < b converting the manuscript’s positive integer data to naturals. Finite vertex and adjacency instances support the finite independent-set count on a simple graph.",
+    "nonvacuity": "For positive K the offset set Fin K has K entries and the existential binds one graph and one starting index before those entries are tested. K = 0 lies outside the source assertion.",
+    "preparer": "site-publication-60e727e7ed0f1db1018af8b64cf2d2cf62acaad4",
+    "reviewer": "site-review-Fm2oHrMEWGoqzkv-eGvCT9d1fGQXvPxZodjzw-DiiBQ",
+    "source_sha256": "72d2eb5bbeb09a4782c6e89100687e54ba71954ebebf6933b640cf7075da5ab1",
+    "target_digest": "213a242989ebe6866b9de163c0e3911ee854c1ce1f5a155f80a0d2a18ffb43db"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bautista-Ramos",
+      "Carlos Guillén-Galván",
+      "Paulino Gómez-Salgado"
+    ],
+    "locator": "§1, Introduction, first paragraph, printed and PDF p. 1. “Our methods suggest that arbitrarily many consecutive violations are possible.”",
+    "path": "README.md",
+    "prior_credit": "Bautista-Ramos, Guillén-Galván and Gómez-Salgado suggest the arbitrary-length assertion in the introduction and exhibit runs of up to five consecutive violations in §4.4. The cited TrureTuring declaration proves the arbitrary-length assertion for finite simple trees.",
+    "revision": "60e727e7ed0f1db1018af8b64cf2d2cf62acaad4",
+    "sha256": "72d2eb5bbeb09a4782c6e89100687e54ba71954ebebf6933b640cf7075da5ab1"
+  },
+  "source_digest": "72d2eb5bbeb09a4782c6e89100687e54ba71954ebebf6933b640cf7075da5ab1",
+  "sources": {
+    "README.md": {
+      "sha256": "72d2eb5bbeb09a4782c6e89100687e54ba71954ebebf6933b640cf7075da5ab1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\n\ndef wishpool_target_prop : Prop :=\n  ∀ K : ℕ, 0 < K →\n    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),\n      G.IsTree ∧ ∃ b : ℕ, 0 < b ∧ b + K - 1 < G.indepNum ∧\n        ∀ h : Fin K,\n          ((G.indepSetFinset (b + h.val)).card)^2 <\n            (G.indepSetFinset (b + h.val - 1)).card * (G.indepSetFinset (b + h.val + 1)).card\n",
+    "state": "preparing",
+    "target_digest": "213a242989ebe6866b9de163c0e3911ee854c1ce1f5a155f80a0d2a18ffb43db"
+  },
+  "target_id": "proposition"
+}
